@@ -1,0 +1,43 @@
+#!/bin/sh
+# Open Aloysius in a window of its own. Works on Linux and macOS and starts no server.
+# Set ALOYSIUS_BROWSER to choose the browser, for example:  ALOYSIUS_BROWSER=firefox aloysius
+# Keep to one browser: each keeps its own copy of your work.
+set -eu
+
+self=$0
+while [ -h "$self" ]; do
+  link=$(readlink "$self")
+  case $link in
+    /*) self=$link ;;
+    *) self=$(dirname "$self")/$link ;;
+  esac
+done
+root=$(CDPATH='' cd -- "$(dirname -- "$self")/.." && pwd -P)
+page=$root/index.html
+[ -f "$page" ] || { echo "aloysius: cannot find $page" >&2; exit 1; }
+url="file://$(printf '%s' "$page" | sed 's/%/%25/g; s/ /%20/g; s/#/%23/g; s/?/%3F/g')"
+
+if [ "$(uname -s)" = Darwin ]; then
+  if [ -n "${ALOYSIUS_BROWSER:-}" ]; then exec open -a "$ALOYSIUS_BROWSER" "$url"; fi
+  for app in "Google Chrome" Chromium "Brave Browser" "Microsoft Edge"; do
+    if [ -d "/Applications/$app.app" ] || [ -d "$HOME/Applications/$app.app" ]; then
+      exec open -na "$app" --args --app="$url"
+    fi
+  done
+  exec open -a Safari "$url"
+fi
+
+launch() {
+  case $(basename "$1") in
+    *firefox*) exec "$1" --new-window "$url" ;;
+    *) exec "$1" --app="$url" ;;
+  esac
+}
+if [ -n "${ALOYSIUS_BROWSER:-}" ]; then
+  command -v "$ALOYSIUS_BROWSER" >/dev/null || { echo "aloysius: $ALOYSIUS_BROWSER is not installed" >&2; exit 1; }
+  launch "$ALOYSIUS_BROWSER"
+fi
+for b in chromium chromium-browser google-chrome google-chrome-stable brave-browser microsoft-edge firefox firefox-esr; do
+  if command -v "$b" >/dev/null 2>&1; then launch "$b"; fi
+done
+exec xdg-open "$page"

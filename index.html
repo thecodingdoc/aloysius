@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aloysius</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="library" aria-label="Exercises">
+    <header class="brand"><h1>Aloysius</h1><p>Counterpoint after Fux</p></header>
+    <nav class="tabs" role="tablist" id="libTabs">
+      <button role="tab" data-lib="fux">Fux</button>
+      <button role="tab" data-lib="random">Random cantus</button>
+      <button role="tab" data-lib="own">Your own</button>
+      <button role="tab" data-lib="saved">Saved</button>
+    </nav>
+    <div id="libBody"></div>
+  </aside>
+
+  <main id="desk">
+    <header id="pieceHead">
+      <div><h2 id="title"></h2><p id="subtitle"></p></div>
+      <div id="pieceButtons"></div>
+    </header>
+    <div id="tools" role="toolbar" aria-label="Score tools">
+      <div class="set">
+        <button id="play" class="strong" title="Play from the selected note, or from the beginning (Space)"></button>
+        <button id="fromStart" title="Play from the first measure (Shift Space)">From the start</button>
+        <label class="tempo" title="Half notes a minute"><span>Tempo</span><input id="tempo" type="range" min="30" max="160" step="2"><output id="tempoOut"></output></label>
+        <button id="soundBtn" aria-expanded="false">Sound</button>
+      </div>
+      <div class="set" id="lengths" aria-label="Note length"></div>
+      <div class="set" id="edits"></div>
+      <div class="set">
+        <button id="undo" title="Undo (Ctrl Z)">Undo</button><button id="redo" title="Redo (Ctrl Shift Z)">Redo</button>
+      </div>
+      <div class="set">
+        <button id="hint" aria-pressed="false" title="Mark the notes that would work here (H)">Hint</button>
+        <button id="intervals" aria-pressed="false" title="Show the interval above the lowest voice">Intervals</button>
+      </div>
+      <div class="set">
+        <button id="zoomOut" title="Smaller" aria-label="Smaller">−</button><button id="zoomIn" title="Larger" aria-label="Larger">+</button>
+        <button id="more" aria-expanded="false">More</button>
+      </div>
+    </div>
+    <div id="sheet" tabindex="0" aria-label="Score. Type A to G to enter notes, arrows to move."><div id="score"></div><div id="playhead" hidden></div></div>
+    <footer id="status"><span id="readout" aria-live="polite"></span><button id="keysBtn" class="link">All keys</button></footer>
+  </main>
+
+  <aside id="teacher" aria-label="Corrections and guide">
+    <nav class="tabs" role="tablist" id="teachTabs">
+      <button role="tab" data-tab="check">Corrections</button>
+      <button role="tab" data-tab="guide">Guide</button>
+      <button role="tab" data-tab="rules">Rules</button>
+    </nav>
+    <div id="teachBody"></div>
+  </aside>
+</div>
+<div id="pop" hidden></div>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="filePick" type="file" accept=".musicxml,.xml,.mxl,.json" hidden>
+<script src="js/theory.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/cantus.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/fux-data.js"></script>
+<script src="js/glyphs.js"></script>
+<script src="js/engrave.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/files.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
