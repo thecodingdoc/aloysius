@@ -52,3 +52,11 @@ python3 tests/ui.py         # drives the app (needs Playwright and Chrome)
 ## Credits
 
 The exercises are from [Mark Gotham's transcription](https://github.com/MarkGotham/species), released as CC0. Music symbols are from Bravura by Steinberg, and the typefaces are Alegreya and Alegreya Sans by Juan Pablo del Peral, both under the SIL Open Font License. See `assets/LICENSES.md`.
+
+## License
+
+Copyright © 2026 Dario Ghersi.
+
+Aloysius is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but without any warranty. See `LICENSE` for the full text.
+
+The exercises, music symbols and typefaces keep their own licenses, listed under Credits above.
